@@ -1,0 +1,323 @@
+/* =============================================================
+   HAXOF GROUP — global.css
+   Reset, base, tipografía, contenedor, títulos compartidos,
+   botones, formularios globales, footer, utilidades
+============================================================= */
+
+/* ─────────────────────────────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────────────────────────────── */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-base);
+}
+
+body {
+    background-color: var(--c-bg);
+    color: var(--c-text);
+    line-height: 1.6;
+}
+
+main {
+    background-color: var(--c-bg);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   TÍTULO DE SECCIÓN — clase unificada para todas las páginas
+   Antes: .section-title, .net-title, .prog-section-title
+───────────────────────────────────────────────────────────── */
+.section-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    text-transform: uppercase;
+    background: var(--g-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    margin-bottom: 48px;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    filter: drop-shadow(0 0 18px rgba(65, 105, 225, 0.35));
+}
+
+.section-title--left   { text-align: left; }
+.section-title--900    { font-weight: 900; }
+.section-title--small  { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; filter: none; }
+
+
+/* ─────────────────────────────────────────────────────────────
+   ETIQUETA / TAG de sección
+───────────────────────────────────────────────────────────── */
+.section-tag {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--c-accent);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   BOTONES
+───────────────────────────────────────────────────────────── */
+.btn {
+    display: inline-block;
+    background: var(--g-btn);
+    color: var(--c-text);
+    padding: 12px 30px;
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: var(--shadow-primary);
+    transition: all var(--transition-base);
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px rgba(65, 105, 225, 0.85);
+    color: var(--c-text);
+}
+
+.btn:hover::before { left: 100%; }
+
+.btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 0 12px rgba(65, 105, 225, 0.65);
+}
+
+/* Variantes */
+.btn--secondary {
+    background: linear-gradient(135deg, var(--c-accent), #0077ff);
+    box-shadow: var(--shadow-primary);
+    color: var(--c-text);
+}
+
+.btn--secondary:hover { color: var(--c-text); }
+
+.btn--ghost {
+    background: transparent;
+    border: 1px solid var(--c-border);
+    color: var(--c-accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 26px;
+    border-radius: var(--radius-pill);
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s;
+    box-shadow: 0 0 15px rgba(65, 105, 225, 0.35);
+}
+
+.btn--ghost:hover {
+    background: rgba(0, 212, 255, 0.05);
+    color: var(--c-text);
+    transform: translateY(-4px);
+}
+
+/* Botón submit (formulario de contacto) */
+.btn-submit {
+    width: auto;
+    min-width: 220px;
+    height: 48px;
+    padding: 0 40px;
+    background: var(--g-btn);
+    color: var(--c-text);
+    border: none;
+    border-radius: var(--radius-pill);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin: 0 auto;
+    box-shadow: var(--shadow-primary);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn-submit:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 22px rgba(65, 105, 225, 0.85);
+}
+
+/* Botón de tarjeta de curso */
+.course-btn {
+    display: block;
+    text-align: center;
+    background: var(--g-btn);
+    color: var(--c-text);
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 15px;
+    transition: all var(--transition-base);
+    box-shadow: 0 0 12px rgba(65, 105, 225, 0.6);
+}
+
+.course-btn:hover {
+    background: linear-gradient(135deg, #8a2be2, #4169e1);
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(65, 105, 225, 0.75);
+    color: var(--c-text);
+}
+
+/* Botón servicios */
+.services-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, #4169E1, #6A46E2, #8A2BE2);
+    color: var(--c-text);
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    transition: var(--transition-base);
+}
+
+.services-btn:hover { opacity: 0.85; }
+
+/* Spinner de botón */
+.button-spinner {
+    border: 2px solid var(--c-text);
+    border-top: 2px solid var(--c-accent);
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    animation: spin 0.8s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   FORMULARIOS — grupos base
+───────────────────────────────────────────────────────────── */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--c-text);
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    background-color: #fdfdfe;
+    border: 2px solid #4169e1;
+    border-radius: 5px;
+    color: #090808;
+    transition: all var(--transition-base);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #4169e1;
+    box-shadow: 0 0 0 2px rgba(65, 105, 225, 0.2);
+}
+
+.captcha-container {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0;
+}
+
+#formMessage {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 16px;
+    min-height: 24px;
+    transition: all var(--transition-base);
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   CHIP / BADGE reutilizable
+───────────────────────────────────────────────────────────── */
+.chip {
+    font-family: var(--font-mono);
+    font-size: .66rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(0, 212, 255, 0.08);
+    border: 1px solid rgba(0, 212, 255, 0.22);
+    color: #a5f3fc;
+    white-space: nowrap;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   UTILIDADES
+───────────────────────────────────────────────────────────── */
+.text-gradient {
+    background: var(--g-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-reset {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: var(--c-text) !important;
+    background-clip: unset !important;
+    color: var(--c-text) !important;
+}
+
+/* Utilidad: botón ancho completo */
+.btn--full { width: 100%; text-align: center; display: block; }
+
+/* Ícono stat en hero programación */
+.prog-stat-icon { font-size: 1.4rem; }
+
+/* Encabezado del formulario de comentarios en index.php */
+.contact-form-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}

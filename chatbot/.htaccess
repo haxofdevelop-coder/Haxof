@@ -1,0 +1,13 @@
+# Bloquear acceso directo a archivos sensibles
+<FilesMatch "(\.env|config\.json|\.rate_limits\.json|\.login_attempts\.json)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Desactivar listado de directorios
+Options -Indexes
+
+# Forzar HTTPS (descomentar si tienes SSL)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
